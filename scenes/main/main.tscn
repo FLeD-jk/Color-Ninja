@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://duclvo8htfw84" path="res://scripts/game/game.gd" id="1_hyk8p"]
 [ext_resource type="Script" uid="uid://bnklbprc4xdss" path="res://scripts/ui/ui.gd" id="2_iuonh"]
+[ext_resource type="Script" uid="uid://w1i4b1xidswj" path="res://scripts/target_spawner/target_spawner.gd" id="2_k2fmo"]
 
 [node name="Main" type="Node2D" unique_id=892594450]
 
@@ -10,7 +11,11 @@ script = ExtResource("1_hyk8p")
 
 [node name="Targets" type="Node2D" parent="Game" unique_id=289967512]
 
-[node name="SpawnTimer" type="Timer" parent="Game" unique_id=753013730]
+[node name="TargetSpawner" type="Node2D" parent="Game" unique_id=2125401756 node_paths=PackedStringArray("targets_container")]
+script = ExtResource("2_k2fmo")
+targets_container = NodePath("../Targets")
+
+[node name="SpawnTimer" type="Timer" parent="Game/TargetSpawner" unique_id=753013730]
 autostart = true
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=953710008]
@@ -30,4 +35,4 @@ offset_bottom = 190.0
 theme_override_font_sizes/font_size = 36
 text = "SCORE: 0"
 
-[connection signal="timeout" from="Game/SpawnTimer" to="Game" method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="Game/TargetSpawner/SpawnTimer" to="Game/TargetSpawner" method="_on_spawn_timer_timeout"]
