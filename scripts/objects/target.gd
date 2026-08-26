@@ -1,6 +1,7 @@
 extends Area2D
 
 @export var target_color = GameManager.TargetColor.BLUE
+signal target_missed(target_color)
 var gravity_force: float = 1400.0
 var velocity: Vector2
 @export var rotation_speed: float = 0.0
@@ -56,13 +57,12 @@ func _process(delta):
 	velocity.y += gravity_force * delta
 	position += velocity * delta
 	rotation += rotation_speed * delta
-	
-	if position.y < -GameConfig.BORDER:
-		queue_free()
-	elif position.y > GameConfig.SCREEN_HEIGHT + GameConfig.BORDER:
-		queue_free()
-	elif position.x < -GameConfig.BORDER:
-		queue_free()
-	elif position.x > GameConfig.SCREEN_WIDTH + GameConfig.BORDER:
+
+	if position.y < -GameConfig.BORDER \
+	or position.y > GameConfig.SCREEN_HEIGHT + GameConfig.BORDER \
+	or position.x < -GameConfig.BORDER \
+	or position.x > GameConfig.SCREEN_WIDTH + GameConfig.BORDER:
+
+		target_missed.emit(target_color)
 		queue_free()
 		
