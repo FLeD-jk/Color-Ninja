@@ -40,22 +40,24 @@ func spawn_target():
 		0,
 		GameManager.TargetColor.RED
 	)
-
+	
+	target.target_change_id = GameManager.target_change_id
+	
 	target.position = Vector2(
 		randf_range(spawn_x_min, spawn_x_max),
 		GameConfig.SCREEN_HEIGHT - GameConfig.SPAWN_Y_OFFSET
 	)
 
 	target.velocity = Vector2(
-	randf_range(
-		GameConfig.MIN_HORIZONTAL_SPEED,
-		GameConfig.MAX_HORIZONTAL_SPEED
-	),
-	randf_range(
-		GameConfig.MIN_VERTICAL_SPEED,
-		GameConfig.MAX_VERTICAL_SPEED
+		randf_range(
+			GameConfig.MIN_HORIZONTAL_SPEED,
+			GameConfig.MAX_HORIZONTAL_SPEED
+		),
+		randf_range(
+			GameConfig.MIN_VERTICAL_SPEED,
+			GameConfig.MAX_VERTICAL_SPEED
+		)
 	)
-)
 
 	target.gravity_force = randf_range(
 		GameConfig.MIN_GRAVITY,
@@ -65,6 +67,8 @@ func spawn_target():
 	target.rotation_speed = randf_range(-3.0, 3.0)
 
 	targets_container.add_child(target)
+
+	target.update_sprite()
 
 
 func spawn_burst():

@@ -8,8 +8,10 @@ extends CanvasLayer
 @onready var final_score_label = $FinalScoreLabel
 @onready var best_score_label = $BestScoreLabel
 
-func _ready():
 
+func _ready():
+	setup_ui_font()
+	setup_ui_style()
 	game_over_label.hide()
 	restart_button.hide()
 	restart_button.pressed.connect(_on_restart_button_pressed)
@@ -25,7 +27,24 @@ func _ready():
 	update_target_label()
 	_on_score_changed(GameManager.score)
 	_on_lives_changed(GameManager.lives)
+
+
+func setup_ui_font() -> void:
+	for child in get_children():
+		if child is Label or child is Button:
+			child.add_theme_font_override("font", UI_Config.FONT)
 	
+	
+func setup_ui_style() -> void:
+	for child in get_children():
+		if child is Label or child is Button:
+			child.add_theme_color_override("font_outline_color", Color(0.15, 0.08, 0.03, 1.0))
+			child.add_theme_constant_override("outline_size", 6)
+			child.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.35))
+			child.add_theme_constant_override("shadow_offset_x", 3)
+			child.add_theme_constant_override("shadow_offset_y", 4)
+			
+					
 func _on_score_changed(score) -> void:
 	score_label.text = "SCORE: " + str(score)
 	

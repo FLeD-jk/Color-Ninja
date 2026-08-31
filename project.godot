@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 GameConfig="*uid://cbyy3cr385puo"
 GameManager="*uid://daraqnkuxg3hr"
 SaveManager="*uid://1x542hp5e6cr"
+UI_Config="*uid://bgujtis3p6mkk"
 
 [display]
 

@@ -12,6 +12,7 @@ var correct_targets: int = 0
 const TARGETS_TO_CHANGE = 5
 var lives: int = 3
 var game_time: float = 0.0
+var target_change_id: int = 0
 
 enum GameState {
 	MENU,
@@ -53,6 +54,7 @@ func choose_target_color() -> void:
 func change_target_color():
 	current_target_color = (current_target_color + 1) % 3
 	correct_targets = 0
+	target_change_id += 1
 	target_color_changed.emit(current_target_color)
 
 func get_difficulty() -> float:
@@ -72,6 +74,7 @@ func start_game() -> void:
 	lives = 3
 	score = 0
 	correct_targets = 0
+	target_change_id = 0
 	current_state = GameState.PLAYING
 	
 	choose_target_color()
