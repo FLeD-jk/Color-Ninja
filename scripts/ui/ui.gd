@@ -4,19 +4,22 @@ extends CanvasLayer
 @onready var score_label = $ScoreLabel
 @onready var game_over_label = $GameOverLabel
 @onready var restart_button = $RestartButton
+@onready var menu_button = $MenuButton
 @onready var lives_label = $LivesLabel
 @onready var final_score_label = $FinalScoreLabel
 @onready var best_score_label = $BestScoreLabel
 
 
 func _ready():
-	setup_ui_font()
 	setup_ui_style()
 	game_over_label.hide()
 	restart_button.hide()
 	restart_button.pressed.connect(_on_restart_button_pressed)
+	menu_button.hide()
+	menu_button.pressed.connect(_on_menu_button_pressed)
 	final_score_label.hide()
 	best_score_label.hide()
+	
 	
 	GameManager.score_changed.connect(_on_score_changed)
 	GameManager.target_color_changed.connect(_on_target_color_changed)
@@ -29,22 +32,22 @@ func _ready():
 	_on_lives_changed(GameManager.lives)
 
 
-func setup_ui_font() -> void:
-	for child in get_children():
-		if child is Label or child is Button:
-			child.add_theme_font_override("font", UI_Config.FONT)
-	
-	
 func setup_ui_style() -> void:
-	for child in get_children():
-		if child is Label or child is Button:
-			child.add_theme_color_override("font_outline_color", Color(0.15, 0.08, 0.03, 1.0))
-			child.add_theme_constant_override("outline_size", 6)
-			child.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.35))
-			child.add_theme_constant_override("shadow_offset_x", 3)
-			child.add_theme_constant_override("shadow_offset_y", 4)
+	apply_style_recursive(self)
+
+
+func apply_style_recursive(node: Node) -> void:
+	if node is Label or node is Button:
+		node.add_theme_font_override("font", UI_Config.FONT)
+		node.add_theme_color_override("font_outline_color", UI_Config.FONT_OUTLINE_COLOR)
+		node.add_theme_constant_override("outline_size", UI_Config.OUTLINE_SIZE)
+		node.add_theme_color_override("font_shadow_color", UI_Config.FONT_SHADOW_COLOR)
+		node.add_theme_constant_override("shadow_offset_x", UI_Config.SHADOW_OFFSET_X)
+		node.add_theme_constant_override("shadow_offset_y", UI_Config.SHADOW_OFFSET_Y)
+
+	for child in node.get_children():
+		apply_style_recursive(child)
 			
-					
 func _on_score_changed(score) -> void:
 	score_label.text = "SCORE: " + str(score)
 	
@@ -63,13 +66,14 @@ func _on_target_color_changed(_target_color) -> void:
 	update_target_label()
 	
 func _on_game_over() -> void:
-	final_score_label.text = "Score: " + str(GameManager.score)
-	best_score_label.text = "Best: " + str(SaveManager.best_score)
+	final_score_label.text = "Current score: " + str(GameManager.score)
+	best_score_label.text = "Best score: " + str(SaveManager.best_score)
 	
 	game_over_label.show()
 	final_score_label.show()
 	best_score_label.show()
 	restart_button.show()
+	menu_button.show()
 
 
 func _on_game_started() -> void:
@@ -77,10 +81,13 @@ func _on_game_started() -> void:
 	final_score_label.hide()
 	best_score_label.hide()
 	restart_button.hide()
-
+	menu_button.hide()
 
 func _on_restart_button_pressed() -> void:
 	GameManager.start_game()
 
+func _on_menu_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/menu/main_menu.tscn")
+	
 func _on_lives_changed(lives) -> void:
 	lives_label.text = "Lives: " + str(lives)

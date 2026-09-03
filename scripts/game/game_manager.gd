@@ -29,7 +29,7 @@ signal score_changed(score)
 var current_state = GameState.MENU
 
 func _ready() -> void:
-	start_game()
+	pass
 	
 func add_score(points: int):
 	if points > 0:

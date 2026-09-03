@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://ddcuhyy8i3y3p"]
+
+[ext_resource type="Script" uid="uid://dvbrulce70g81" path="res://scenes/menu/main_menu.gd" id="1_3rkf3"]
+[ext_resource type="FontFile" uid="uid://cnu215x26axsk" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="1_nl8w3"]
+[ext_resource type="Texture2D" uid="uid://4byfaqtkwecx" path="res://assets/wood texture.png" id="3_247la"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3rkf3"]
+bg_color = Color(0.3137255, 0.03137255, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.1764706, 0.03529412, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_247la"]
+bg_color = Color(0.43529412, 0.17254902, 0.10980392, 1)
+border_width_left = 3
+border_width_top = 5
+border_width_right = 3
+border_width_bottom = 2
+border_color = Color(0.28235295, 0.078431375, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kiqgm"]
+bg_color = Color(0.43529412, 0.17254902, 0.10980392, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(0.28344592, 0.07685473, 1.5642495e-07, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="MainMenu" type="Node2D" unique_id=1659071303]
+script = ExtResource("1_3rkf3")
+
+[node name="Background" type="TextureRect" parent="." unique_id=932523564]
+texture_repeat = 2
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 1108.0
+offset_bottom = 1942.0
+texture = ExtResource("3_247la")
+stretch_mode = 1
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1733418143]
+offset_left = 128.0
+offset_top = 168.0
+offset_right = 1003.0
+offset_bottom = 353.0
+theme_override_font_sizes/font_size = 135
+text = "COLOR NINJA"
+
+[node name="StartButton" type="Button" parent="." unique_id=182261108]
+offset_left = 424.0
+offset_top = 760.0
+offset_right = 616.0
+offset_bottom = 832.0
+pivot_offset = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("1_nl8w3")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_3rkf3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_247la")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kiqgm")
+icon_alignment = 1
+
+[node name="Label" type="Label" parent="StartButton" unique_id=507181082]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 19.0
+offset_right = 186.0
+offset_bottom = 65.0
+theme_override_fonts/font = ExtResource("1_nl8w3")
+theme_override_font_sizes/font_size = 45
+text = "START
+
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BestScoreLabel" type="Label" parent="." unique_id=937008732]
+offset_left = 448.0
+offset_top = 664.0
+offset_right = 582.0
+offset_bottom = 695.0
+theme_override_font_sizes/font_size = 22
+text = "Best score: 0"

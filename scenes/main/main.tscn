@@ -2,10 +2,49 @@
 
 [ext_resource type="Script" uid="uid://duclvo8htfw84" path="res://scripts/game/game.gd" id="1_hyk8p"]
 [ext_resource type="Texture2D" uid="uid://4byfaqtkwecx" path="res://assets/wood texture.png" id="1_l3cfh"]
+[ext_resource type="Script" uid="uid://1nb82tr8hylg" path="res://scripts/main.gd" id="1_ow5a4"]
 [ext_resource type="Script" uid="uid://bnklbprc4xdss" path="res://scripts/ui/ui.gd" id="2_iuonh"]
 [ext_resource type="Script" uid="uid://w1i4b1xidswj" path="res://scripts/target_spawner/target_spawner.gd" id="2_k2fmo"]
+[ext_resource type="FontFile" uid="uid://cnu215x26axsk" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="5_6q06x"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l3cfh"]
+bg_color = Color(0.3137255, 0.03137255, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.1764706, 0.03529412, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yyfjg"]
+bg_color = Color(0.43529412, 0.17254902, 0.10980392, 1)
+border_width_left = 3
+border_width_top = 5
+border_width_right = 3
+border_width_bottom = 2
+border_color = Color(0.28235295, 0.078431375, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hujxm"]
+bg_color = Color(0.43529412, 0.17254902, 0.10980392, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(0.28344592, 0.07685473, 1.5642495e-07, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
 
 [node name="Main" type="Node2D" unique_id=892594450]
+script = ExtResource("1_ow5a4")
 
 [node name="Background" type="TextureRect" parent="." unique_id=329136163]
 texture_repeat = 2
@@ -48,42 +87,86 @@ theme_override_font_sizes/font_size = 36
 text = "SCORE: 0"
 
 [node name="RestartButton" type="Button" parent="UI" unique_id=185086635]
-offset_left = 499.0
-offset_top = 836.0
-offset_right = 602.0
-offset_bottom = 881.0
-theme_override_font_sizes/font_size = 27
+offset_left = 424.0
+offset_top = 760.0
+offset_right = 616.0
+offset_bottom = 832.0
+pivot_offset = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("5_6q06x")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_l3cfh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_yyfjg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hujxm")
+icon_alignment = 1
+
+[node name="Label" type="Label" parent="UI/RestartButton" unique_id=1280018611]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 19.0
+offset_right = 186.0
+offset_bottom = 65.0
+theme_override_fonts/font = ExtResource("5_6q06x")
+theme_override_font_sizes/font_size = 45
 text = "Restart"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="GameOverLabel" type="Label" parent="UI" unique_id=1461918423]
-offset_left = 442.0
-offset_top = 604.0
-offset_right = 642.0
-offset_bottom = 653.0
-theme_override_font_sizes/font_size = 35
+offset_left = 368.0
+offset_top = 512.0
+offset_right = 712.0
+offset_bottom = 595.0
+theme_override_font_sizes/font_size = 60
 text = "GAME OVER"
 
 [node name="LivesLabel" type="Label" parent="UI" unique_id=1101119220]
-offset_left = 1003.0
+offset_left = 963.0
 offset_top = 40.0
-offset_right = 1060.0
-offset_bottom = 63.0
+offset_right = 1055.0
+offset_bottom = 76.0
+theme_override_font_sizes/font_size = 26
 text = "Lives: 3"
 
 [node name="FinalScoreLabel" type="Label" parent="UI" unique_id=62327175]
-offset_left = 506.0
-offset_top = 552.0
-offset_right = 567.0
-offset_bottom = 575.0
+offset_left = 440.0
+offset_top = 608.0
+offset_right = 640.0
+offset_bottom = 640.0
 theme_override_font_sizes/font_size = 22
-text = "Score: 0"
+text = "Current score: 0"
 
 [node name="BestScoreLabel" type="Label" parent="UI" unique_id=1850991328]
-offset_left = 481.0
-offset_top = 683.0
-offset_right = 615.0
-offset_bottom = 714.0
+offset_left = 448.0
+offset_top = 664.0
+offset_right = 582.0
+offset_bottom = 695.0
 theme_override_font_sizes/font_size = 22
 text = "Best score: 0"
+
+[node name="MenuButton" type="Button" parent="UI" unique_id=1510840882]
+offset_left = 424.0
+offset_top = 856.0
+offset_right = 616.0
+offset_bottom = 928.0
+pivot_offset = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("5_6q06x")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_l3cfh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_yyfjg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hujxm")
+icon_alignment = 1
+
+[node name="Label" type="Label" parent="UI/MenuButton" unique_id=1112519618]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 19.0
+offset_right = 186.0
+offset_bottom = 65.0
+theme_override_fonts/font = ExtResource("5_6q06x")
+theme_override_font_sizes/font_size = 45
+text = "MENU
+"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="timeout" from="Game/TargetSpawner/SpawnTimer" to="Game/TargetSpawner" method="_on_spawn_timer_timeout"]
